@@ -1,0 +1,46 @@
+<!-- @format -->
+
+<ion-content [fullscreen]="true">
+  <ion-grid>
+    <ion-row>
+      @for (family of families; track family) {
+        <ion-col><ion-button expand="block" (click)="tutorial.set(family)" [class.selected]="tutorial() === family" [attr.aria-pressed]="tutorial() === family">{{ family }}</ion-button></ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+
+  <div class="tutorial__container page-column">
+    @for (item of filteredTutorial(); track item) {
+      <button class="tutorial__content surface" (click)="selected.set(item)">
+        <h5>{{item.name}}</h5>
+        <div class="img__container">
+          <img src="{{item.image}}" alt="" />
+        </div>
+      </button>
+    }
+  </div>
+  <ion-modal [isOpen]="!!selected()" (didDismiss)="selected.set(null)">
+    <ng-template>
+      @if (selected(); as item) {
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>{{item.name}}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="selected.set(null)">Close</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <div class="tutorial">
+          <img [src]="item.image" [alt]="item.name + ' cube diagram'" />
+
+          <div class="content">
+            <h3 class="name">{{item.name}}</h3>
+            <h5 class="algorithm">{{item.scramble}}</h5>
+          </div>
+        </div>
+      </ion-content>
+      }
+    </ng-template>
+  </ion-modal>
+</ion-content>

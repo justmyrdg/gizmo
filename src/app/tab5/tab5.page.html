@@ -1,0 +1,33 @@
+<ion-content [fullscreen]="true">
+  <div class="container page-column">
+    <div class="profile__container surface">
+      <div class="profile__image">
+        <img src="assets/profile.png" alt="" />
+      </div>
+      <div class="profile__info">
+        <h2>{{ username() }}</h2>
+      </div>
+    </div>
+    @if (error(); as message) { <p role="alert">{{ message }}</p> }
+    <div class="option__container surface">
+      <div class="option__item">
+        <ion-icon [name]="darkMode() ? 'moon' : 'sunny'"></ion-icon>
+        <ion-toggle
+          (ionChange)="toggleDarkMode($event.detail.checked)"
+          [checked]="darkMode()"
+          justify="space-between"
+        >
+          {{ darkMode() ? 'Dark mode' : 'Light mode' }}
+        </ion-toggle>
+      </div>
+      <div class="option__item">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <details><summary>About us</summary><p>GizmoTwist is a speedcubing timer, algorithm library, and personal solve log.</p></details>
+      </div>
+      <div class="option__item">
+        <ion-icon name="log-out"></ion-icon>
+        <button (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+</ion-content>

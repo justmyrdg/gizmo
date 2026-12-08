@@ -1,0 +1,37 @@
+.analytics__container {
+  display: grid;
+  gap: 1rem;
+}
+
+.chart-container { padding: clamp(1rem, 3vw, 1.5rem); }
+h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.plot {
+  position: relative;
+  height: clamp(12rem, 32vh, 19rem);
+}
+
+.note {
+  margin: 1rem 0 0;
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.table-container { overflow: hidden; }
+.table-container:empty { display: none; }
+.table-container > p { padding-inline: 1rem; }
+
+.table { width: 100%; }
+th, td {
+  padding: .8rem 1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+}
+td { text-align: end; font-variant-numeric: tabular-nums; }
+thead { background: var(--cube-amber); color: var(--cube-ink); }
+tbody th { color: var(--muted); font-weight: 500; }
+tbody tr:last-child > * { border-bottom: none; }

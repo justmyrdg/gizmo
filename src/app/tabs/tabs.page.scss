@@ -1,0 +1,31 @@
+ion-tab-bar {
+  --background: var(--surface);
+  --border: 2px solid var(--edge);
+  height: 4rem;
+}
+
+ion-tab-button {
+  --color: var(--muted);
+  --color-selected: var(--ion-text-color);
+  max-width: 9rem;
+}
+
+ion-icon {
+  box-sizing: content-box;
+  padding: .2rem .85rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 1.25rem;
+}
+
+[tab='tab2'] { --tab-fill: var(--cube-amber); }
+[tab='tab3'] { --tab-fill: var(--cube-green); }
+[tab='tab4'] { --tab-fill: var(--cube-red); }
+.tab-selected ion-icon {
+  color: var(--cube-ink);
+  background: var(--tab-fill, var(--cube-cyan));
+  border-color: var(--cube-ink);
+  box-shadow: 1px 1px 0 var(--cube-ink);
+}
+.tab-selected ion-label { font-weight: 700; }
+ion-label { font-size: .72rem; font-weight: 500; }

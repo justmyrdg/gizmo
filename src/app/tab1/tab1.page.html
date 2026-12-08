@@ -1,0 +1,39 @@
+<!-- @format -->
+
+<ion-content [fullscreen]="true">
+  <div class="main__container page-column">
+    <div class="scramble__container surface">
+      <span class="scramble-label">Scramble sequence</span>
+      <h3 class="scramble__text">{{scramble}}</h3>
+
+      <div class="button__container">
+        <ion-button
+          size="small"
+          [disabled]="phase() !== 'ready' || !!pending"
+          (click)="generateScramble()"
+          class="scramble__btn cube-button"
+        >
+          <ion-icon slot="start" name="shuffle-outline" aria-hidden="true"></ion-icon>
+          Scramble
+        </ion-button>
+      </div>
+    </div>
+
+    <button class="timer__container" type="button" (click)="handleTimerClick()" [attr.data-phase]="phase()" [attr.aria-label]="message()">
+      <span class="phase-label">{{ phase() === 'timing' ? 'Solve time' : 'Inspection' }}</span>
+      <span class="timer-value">{{ phase() === 'timing' ? (elapsed() / 100).toFixed(2) : inspectionTime() }}</span>
+      <span class="message">{{ message() }}</span>
+    </button>
+    <div class="cube__container">
+      @if (saveError) {
+        <p role="alert">{{ saveError }}</p>
+        <ion-button (click)="savePending()">Retry saving solve</ion-button>
+      }
+      <div class="cube-net" role="img" aria-label="Unfolded cube after the current scramble">
+            @for (row of cube; track $index) {
+              @for (color of row; track $index) { <i [attr.data-color]="color"></i> }
+            }
+          </div>
+    </div>
+  </div>
+</ion-content>

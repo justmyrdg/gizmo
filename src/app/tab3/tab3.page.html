@@ -1,0 +1,39 @@
+<!-- @format -->
+
+<ion-content [fullscreen]="true">
+    <div class="main__container">
+        <div class="category__container">
+            <ion-select
+                aria-label="Solve category"
+                placeholder="Select Category"
+                [ngModel]="selectedCategory()"
+                (ngModelChange)="selectedCategory.set($event); load()">
+                <ion-select-option value="2x2">
+                    2x2x2 Rubik's Cube
+                </ion-select-option>
+                <ion-select-option value="3x3">
+                    3x3x3 Rubik's Cube
+                </ion-select-option>
+                <ion-select-option value="4x4">
+                    4x4x4 Rubik's Cube
+                </ion-select-option>
+            </ion-select>
+        </div>
+        <div class="solve__container page-column">
+            @if (error(); as message) { <p role="alert">{{ message }}</p> }
+            @else if (loading()) { <p>Loading solves...</p> }
+            @else if (!solves().length) { <p>No solves for this category yet.</p> }
+            @for (solve of solves(); track solve.id) {
+                <div class="time__container surface">
+                    <div class="time">{{ solve.centiseconds === null ? 'DNF' : (solve.centiseconds / 100).toFixed(2) }}</div>
+                    <div class="info">
+                        <p class="scramble">{{ solve.scramble }}</p>
+                        <p class="date">
+                            {{ solve.date | date:'MMM dd, yyyy h:mm a' }}
+                        </p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</ion-content>

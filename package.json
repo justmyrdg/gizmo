@@ -1,0 +1,74 @@
+{
+  "name": "gizmotwist",
+  "packageManager": "npm@11.21.3",
+  "version": "0.0.1",
+  "author": "Ionic Framework",
+  "homepage": "https://ionicframework.com/",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build && npm run build -w @gizmotwist/api",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "lint": "ng lint && eslint server/src server/test",
+    "dev": "concurrently --kill-others \"npm run api:dev\" \"npm start\"",
+    "test:api": "npm test -w @gizmotwist/api",
+    "api:dev": "npm run dev -w @gizmotwist/api",
+    "api:start": "npm start -w @gizmotwist/api",
+    "db:migrate": "npm run migrate -w @gizmotwist/api"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "~22.3.2",
+    "@angular/common": "~22.3.2",
+    "@angular/compiler": "~22.3.2",
+    "@angular/core": "~22.3.2",
+    "@angular/forms": "~22.3.2",
+    "@angular/platform-browser": "~22.3.2",
+    "@angular/platform-browser-dynamic": "~22.3.2",
+    "@angular/router": "~22.3.2",
+    "@capacitor/app": "5.0.5",
+    "@capacitor/core": "5.1.1",
+    "@capacitor/haptics": "5.0.5",
+    "@capacitor/keyboard": "5.0.5",
+    "@capacitor/status-bar": "5.0.5",
+    "@ionic/angular": "~9.0.15",
+    "chart.js": "^4.3.0",
+    "ionicons": "^8.1.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.16.3"
+  },
+  "devDependencies": {
+    "@angular/build": "~22.3.0",
+    "@angular/cli": "~22.3.0",
+    "@angular/compiler-cli": "~22.3.2",
+    "@angular/language-service": "~22.3.2",
+    "@capacitor/cli": "5.1.1",
+    "@ionic/angular-toolkit": "^13.0.0",
+    "@types/jasmine": "^5.1.0",
+    "@types/node": "^22.0.0",
+    "angular-eslint": "^22.8.0",
+    "eslint": "^9.0.0",
+    "istanbul-lib-instrument": "^6.0.3",
+    "jasmine-core": "^5.1.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "2.1.0",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.0.0",
+    "concurrently": "^9.2.1"
+  },
+  "description": "An Ionic project",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || ^26.0.0"
+  },
+  "workspaces": [
+    "server"
+  ],
+  "overrides": {
+    "effect": "3.22.6"
+  }
+}

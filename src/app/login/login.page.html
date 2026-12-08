@@ -1,0 +1,67 @@
+<!-- @format -->
+
+<ion-content [fullscreen]="true">
+    <div class="auth-container">
+        <form class="surface" (ngSubmit)="login()">
+            <div class="logo__container">
+                <img src="assets/img/logo.png" alt="" />
+                <span>gizmotwist</span>
+            </div>
+
+            <div class="title__container">
+                <h1>Login</h1>
+            </div>
+
+            @if (errorMessage(); as message) {
+                <div class="error__container" role="alert">
+                <ion-text color="danger">
+                    <ion-icon name="alert-circle-outline"></ion-icon>
+                    {{ message }}
+                </ion-text>
+                </div>
+            }
+            <div class="input__container">
+                <ion-input
+                    label="Email Address"
+                    labelPlacement="floating"
+                    type="email"
+                    autocomplete="email"
+                    fill="outline"
+                    id="email"
+                    [(ngModel)]="email"
+                    name="email"
+                    placeholder="Email Address"
+                    required></ion-input>
+            </div>
+
+            <div class="input__container">
+                <ion-input
+                    label="Password"
+                    labelPlacement="floating"
+                    type="password"
+                    autocomplete="current-password"
+                    fill="outline"
+                    id="password"
+                    [(ngModel)]="password"
+                    name="password"
+                    placeholder="Password"
+                    required></ion-input>
+            </div>
+
+            <ion-button
+                type="submit" [disabled]="busy()"
+                expand="block"
+                class="cube-button">
+                Login
+            </ion-button>
+            <p class="background"><span>Don't have an account?</span></p>
+            <ion-button
+                type="button"
+                expand="block"
+                class="cube-button alternate"
+                routerLink="/signup">
+                Register
+            </ion-button>
+        </form>
+    </div>
+</ion-content>

@@ -1,0 +1,102 @@
+/**
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ *
+ * @format
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import '@ionic/angular/css/core.css';
+
+/* Basic CSS for apps built with Ionic */
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
+
+/* Optional CSS utils that can be commented out */
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
+
+@font-face {
+  font-family: 'DSEG7 Classic';
+  src: url('./assets/fonts/DSEG7Classic-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+
+:root {
+  --ion-font-family: 'Poppins', system-ui, sans-serif;
+}
+
+body {
+  --page-gutter: clamp(1rem, 4vw, 2rem);
+  --page-width: 52rem;
+  --surface: #ffffff;
+  --line: #d7d6cf;
+  --edge: var(--cube-ink);
+  --muted: #525553;
+  --accent: #0e677d;
+  --wash: #dcf4fa;
+  --ion-text-color: #121313;
+  --ion-background-color: #f7f7f1;
+  --ion-color-primary: var(--accent);
+  --ion-color-primary-rgb: 14, 103, 125;
+  --ion-color-primary-contrast: #fff;
+  --ion-color-primary-shade: #0a596c;
+  --ion-color-primary-tint: #28788c;
+}
+
+body[color-theme='dark'] {
+  --surface: #242727;
+  --line: #525955;
+  --edge: #a2aaa5;
+  --muted: #bfc7c2;
+  --accent: var(--cube-cyan);
+  --wash: #253c41;
+  --ion-color-primary: var(--accent);
+  --ion-color-primary-rgb: 131, 216, 239;
+  --ion-color-primary-contrast: #000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #73bed2;
+  --ion-color-primary-tint: #90dcee;
+}
+
+button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.page-column {
+  width: min(100%, var(--page-width));
+  margin-inline: auto;
+  padding: var(--page-gutter);
+}
+
+.surface {
+  background: var(--surface);
+  border: 2px solid var(--edge);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--cube-ink);
+}
+
+.cube-button {
+  --background: var(--cube-cyan);
+  --color: var(--cube-ink);
+  --border-color: var(--cube-ink);
+  --border-style: solid;
+  --border-width: 2px;
+  --border-radius: 6px;
+  --box-shadow: 2px 2px 0 var(--cube-ink);
+  font-weight: 700;
+}

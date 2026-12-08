@@ -1,0 +1,54 @@
+.container {
+  max-width: 44rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.profile__container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.profile__image { flex: none; }
+.profile__image img {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--wash);
+  object-fit: cover;
+}
+
+.profile__info { min-width: 0; }
+h2 { margin: 0; font-size: 1.3rem; overflow-wrap: anywhere; }
+
+.option__container { padding-inline: 1rem; }
+.option__item {
+  display: flex;
+  align-items: baseline;
+  gap: .85rem;
+  padding-block: .4rem;
+}
+
+.option__item + .option__item { border-top: 1px solid var(--line); }
+.option__item > ion-icon {
+  flex: none;
+  align-self: flex-start;
+  margin-top: .4rem;
+  padding: .5rem;
+  background: var(--cube-cyan);
+  color: var(--cube-ink);
+  border: 2px solid var(--cube-ink);
+  border-radius: 6px;
+  font-size: 1.1rem;
+}
+
+ion-toggle, details, button { flex: 1; }
+.option__item:nth-child(2) > ion-icon { background: var(--cube-amber); }
+.option__item:last-child > ion-icon { background: var(--cube-red); }
+ion-toggle, summary, button { padding-block: .85rem; }
+summary, button { cursor: pointer; }
+details p { margin: 0 0 .8rem; color: var(--muted); line-height: 1.6; }
+button { color: inherit; text-align: start; background: transparent; }

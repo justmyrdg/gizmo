@@ -1,0 +1,86 @@
+<!-- @format -->
+
+<ion-content [fullscreen]="true">
+    <div class="auth-container">
+        <form class="surface" (ngSubmit)="signup()">
+            <div class="logo__container">
+                <img src="assets/img/logo.png" alt="" />
+                <span>gizmotwist</span>
+            </div>
+
+            <div class="title__container">
+                <h1>Sign Up</h1>
+            </div>
+
+            @if (errorMessage(); as message) {
+                <div class="error__container" role="alert">
+                <ion-text color="danger">
+                    <ion-icon name="alert-circle-outline"></ion-icon>
+                    {{ message }}
+                </ion-text>
+                </div>
+            }
+
+            <div class="input__container">
+                <ion-input
+                    label="Email Address"
+                    labelPlacement="floating"
+                    type="email"
+                    autocomplete="email"
+                    fill="outline"
+                    id="email"
+                    [(ngModel)]="email"
+                    name="email"
+                    placeholder="Email Address"
+                    required></ion-input>
+            </div>
+
+            <div class="input__container">
+                <ion-input
+                    label="Password"
+                    labelPlacement="floating"
+                    type="password"
+                    autocomplete="new-password"
+                    fill="outline"
+                    id="password"
+                    [(ngModel)]="password"
+                    name="password"
+                    placeholder="Password"
+                    required></ion-input>
+            </div>
+            <div class="input__container">
+                <ion-input
+                    label="Confirm Password"
+                    labelPlacement="floating"
+                    type="password"
+                    autocomplete="new-password"
+                    fill="outline"
+                    id="confirmPassword"
+                    [(ngModel)]="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Confirm Password"
+                    required></ion-input>
+            </div>
+            <div class="input__container">
+                <ion-checkbox
+                    id="checkbox"
+                    labelPlacement="end"
+                    [(ngModel)]="isParticipated"
+                    name="isParticipated">
+                    Have you participated in any PCA events?
+                </ion-checkbox>
+            </div>
+            <ion-button type="submit" [disabled]="busy()" expand="block" class="cube-button">
+                Sign Up
+            </ion-button>
+            <p class="background"><span>Already have an account?</span></p>
+            <ion-button
+                type="button"
+                expand="block"
+                class="cube-button alternate"
+                routerLink="/login">
+                Login
+            </ion-button>
+        </form>
+    </div>
+</ion-content>

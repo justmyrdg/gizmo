@@ -1,0 +1,76 @@
+ion-grid {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: .65rem var(--page-gutter);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+ion-row {
+  max-width: 24rem;
+  margin-inline: auto;
+  background: var(--ion-background-color);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+}
+
+ion-col { padding: 4px; }
+ion-col ion-button {
+  min-height: 44px;
+  margin: 0;
+  --background: transparent;
+  --color: var(--muted);
+  --box-shadow: none;
+  --border-radius: 5px;
+}
+
+ion-col ion-button.selected {
+  --background: var(--cube-amber);
+  --color: var(--cube-ink);
+  --border-color: var(--cube-ink);
+  --border-width: 2px;
+  --border-style: solid;
+  font-weight: 700;
+}
+
+.tutorial__container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.45rem, 2vw, 1rem);
+}
+
+.tutorial__content {
+  color: inherit;
+  padding: .9rem .25rem;
+}
+
+.tutorial__content:hover, .tutorial__content:focus-visible {
+  border-color: var(--accent);
+}
+
+.tutorial__content h5 {
+  margin: 0 0 .6rem;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.img__container img, .tutorial img {
+  width: clamp(3rem, 10vw, 5rem);
+  padding: .25rem;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.tutorial {
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+.tutorial img { width: 10rem; }
+.algorithm {
+  max-width: 36ch;
+  margin-inline: auto;
+  font-family: ui-monospace, monospace;
+  line-height: 1.6;
+}

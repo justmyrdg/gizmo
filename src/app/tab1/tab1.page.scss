@@ -1,0 +1,107 @@
+.main__container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  gap: 1rem;
+}
+
+.scramble__container {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  text-align: center;
+  background: linear-gradient(to right, var(--cube-red) 25%, var(--cube-amber) 25% 50%, var(--cube-green) 50% 75%, var(--cube-cyan) 75%) top / 100% 5px no-repeat var(--surface);
+}
+
+.scramble-label, .phase-label {
+  display: block;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.scramble__text {
+  max-width: 46ch;
+  margin: .65rem auto .9rem;
+  font: 600 clamp(1.05rem, 2.7vw, 1.45rem)/1.55 ui-monospace, monospace;
+  text-wrap: balance;
+}
+
+.scramble__btn {
+  display: inline-block;
+  min-height: 44px;
+  margin: 0;
+  --padding-start: 1rem;
+  --padding-end: 1rem;
+  text-transform: none;
+}
+
+.timer__container {
+  flex: 1;
+  min-height: 12rem;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  row-gap: clamp(.75rem, 2vw, 1.5rem);
+  background: transparent;
+  color: inherit;
+  border-radius: 16px;
+}
+
+.phase-label {
+  display: inline-flex;
+  line-height: 1.4;
+  gap: .5rem;
+  align-items: center;
+}
+
+.phase-label::before {
+  content: '';
+  width: .55rem;
+  height: .55rem;
+  background: var(--cube-cyan);
+  border: 1px solid var(--cube-ink);
+  transform: rotate(45deg);
+}
+
+[data-phase='inspection'] .phase-label::before { background: var(--cube-amber); }
+[data-phase='timing'] .phase-label::before { background: var(--cube-green); }
+
+.timer-value {
+  font: 700 clamp(3.75rem, 13vw, 7.5rem)/1.2 'DSEG7 Classic', var(--ion-font-family);
+}
+
+.message {
+  color: var(--muted);
+  margin: 0;
+  font-size: .9rem;
+}
+
+.cube__container {
+  display: grid;
+  justify-items: center;
+  gap: .75rem;
+  padding: .5rem;
+}
+
+.cube-net {
+  width: clamp(8.5rem, 21vh, 11.5rem);
+  aspect-ratio: 4 / 3;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  gap: 2px;
+}
+
+[data-color]:not([data-color=' ']) {
+  border: 1.5px solid var(--cube-ink);
+  border-radius: 2px;
+  background: var(--tile);
+}
+
+[data-color=W] { --tile: #fff; }
+[data-color=Y] { --tile: #ffd34f; }
+[data-color=B] { --tile: var(--cube-cyan); }
+[data-color=R] { --tile: var(--cube-red); }
+[data-color=G] { --tile: var(--cube-green); }
+[data-color=O] { --tile: #ff922b; }

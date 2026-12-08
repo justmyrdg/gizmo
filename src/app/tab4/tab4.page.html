@@ -1,0 +1,46 @@
+<ion-content [fullscreen]="true">
+  <div class="analytics__container page-column">
+    <div class="chart-container surface">
+      <h2>Solve times</h2>
+      <div class="plot"><canvas #lineChart class="lineChart" aria-label="Completed solve times" role="img"></canvas></div>
+      <p class="note">
+        Times in seconds. DNF solves are excluded.
+      </p>
+    </div>
+    <div class="table-container surface">
+      @if (error(); as message) { <p role="alert">{{ message }}</p> }
+      @if (analytics(); as stats) {
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <td>3x3x3 Rubik's Cube</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="odd">
+            <th>Average</th>
+            <td>{{ stats.average?.toFixed(2) ?? 'No times yet' }}</td>
+          </tr>
+          <tr class="even">
+            <th>Best</th>
+            <td>{{ stats.best?.toFixed(2) ?? 'No times yet' }}</td>
+          </tr>
+          <tr class="odd">
+            <th>Slowest</th>
+            <td>{{ stats.slowest?.toFixed(2) ?? 'No times yet' }}</td>
+          </tr>
+          <tr class="even">
+            <th>DNF</th>
+            <td>{{ stats.dnf }}</td>
+          </tr>
+          <tr class="odd">
+            <th>Count</th>
+            <td>{{ stats.count }}</td>
+          </tr>
+        </tbody>
+      </table>
+      }
+    </div>
+  </div>
+</ion-content>

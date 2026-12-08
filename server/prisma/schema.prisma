@@ -1,0 +1,53 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  participated Boolean
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  sessions     Session[]
+  solves       Solve[]
+
+  @@map("users")
+}
+
+model Session {
+  tokenHash String   @id @map("token_hash")
+  userId    Int      @map("user_id")
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([expiresAt], map: "sessions_expiry")
+  @@map("sessions")
+}
+
+model Solve {
+  id           String   @id @db.Uuid
+  userId       Int      @map("user_id")
+  category     String
+  centiseconds Int?
+  scramble     String
+  recordedAt   DateTime @default(now()) @map("recorded_at") @db.Timestamptz(6)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([userId, category, recordedAt(sort: Desc), id(sort: Desc)], map: "solves_history")
+  @@map("solves")
+}
+
+// Retained so Prisma Migrate preserves the previous runner's migration history.
+model LegacyMigration {
+  name String @id
+
+  @@ignore
+  @@map("schema_migrations")
+}
